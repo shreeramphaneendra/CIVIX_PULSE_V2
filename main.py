@@ -80,8 +80,8 @@ def extract_json_safely(raw_text):
     return None
 
 # 🔥 CUSTOM HACKATHON-TIER MODELS 🔥
-TEXT_MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "allam-2-7b", "groq/compound"]
-VISION_MODELS = ["qwen/qwen3.6-27b"]
+TEXT_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "allam-2-7b"]
+VISION_MODELS = ["qwen/qwen3.8-27b"]
 
 async def auto_route_groq_text(messages):
     for model in TEXT_MODELS:

@@ -14,7 +14,11 @@ class DeduplicationEngine:
         
         # Load DINOv2 ViT-S/14 (Small, fast on CPU ~21M params, 384-dim embedding)
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.dinov2 = torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14').to(self.device)
+        try:
+            self.dinov2 = torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14', skip_validation=True).to(self.device)
+        except TypeError:
+            # Fallback if skip_validation is not supported in this torch version
+            self.dinov2 = torch.hub.load('facebookresearch/dinov2', 'dinov2_vits14').to(self.device)
         self.dinov2.eval()
 
         self.transform = transforms.Compose([

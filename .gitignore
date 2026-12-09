@@ -1,7 +1,25 @@
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 venv/
 env/
 .venv/
+
+# Environment & Secrets
 .env
+.env.*
+frontend/.env*
+
+# Next.js / Node.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Local Presentation & Temporary Artifacts
+*.pptx
+Images For PPT/
+_temp_videos/
